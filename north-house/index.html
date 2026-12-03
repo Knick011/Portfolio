@@ -68,8 +68,21 @@
   footer a { color: var(--on-petrol); }
   footer .fine { color: var(--on-petrol-muted); font-size: 0.85rem; margin-top: 20px; }
 
+  .top .links { display: flex; gap: 18px; align-items: center; }
+  .top .pdf { font-family: var(--mono); font-size: 0.8rem; font-weight: 500; border: 1px solid var(--on-petrol-muted); border-radius: 4px; padding: 4px 10px; }
+
   @media (max-width: 820px) {
     .phases, .proof, .track { grid-template-columns: 1fr; }
+    .top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+  @page { size: Letter; margin: 0; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .top .pdf { display: none; }
+    section { padding-top: 34px; break-inside: avoid; }
+    .proof div, .phase, .track li, .ideas p { break-inside: avoid; }
+    footer { margin-top: 34px; break-inside: avoid; }
   }
 </style>
 </head>
@@ -77,7 +90,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="top"><a href="../">Nihith Mekala</a><span>Applying for City Manager, North House Toronto</span></div>
+    <div class="top"><a href="../">Nihith Mekala</a><div class="links"><span>Applying for City Manager, North House Toronto</span><a class="pdf" href="Nihith_Mekala_North_House_Toronto_90_Day_Plan.pdf" download>Download PDF</a></div></div>
     <p class="label">A 90-day plan</p>
     <h1>How I'd launch North House <mark>Toronto</mark></h1>
     <p class="lede">You asked applicants to show how they think, so here's how I'd spend my first three months. It's a starting point. I'd change it after talking with the National Manager, the Vancouver and Victoria teams and Toronto's first members.</p>
@@ -164,9 +177,10 @@
 
   <section class="ideas">
     <h2>A few things I'd love to try</h2>
-    <p><b>"Solved it" lunches.</b> Once a month, a member shares one problem they already solved, like a first hire or a pricing change, and the others bring their own questions. It turns the hallway advice into something people can plan around.</p>
+    <p class="sub">Small, cheap to run, and easy to drop if members don't care for them.</p>
+    <p><b>"Solved it" lunches.</b> Once a month, a member shares one problem they already solved, like a first hire or a pricing change, and the others bring their own questions.</p>
     <p><b>A founder map.</b> A simple page of who's in the building, what they're building and what they need help with right now, so intros happen without anyone having to ask.</p>
-    <p><b>Feedback in the first 30 days.</b> A short check-in with every new member a month after they join, while it's still easy to fix whatever isn't working.</p>
+    <p><b>A 30-day check-in.</b> A short chat with every new member a month after they join, while it's still easy to fix whatever isn't working.</p>
   </section>
 
 </main>
